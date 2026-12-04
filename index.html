@@ -1,0 +1,268 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CASA/V - حمّل التطبيق</title>
+  <meta name="description" content="CASA/V تطبيق مدني لمدينة الدار البيضاء - بلّغ، تابع، وأصلح." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --green:#0B6B3A; --green2:#10A95C; --green-dark:#063d22;
+      --sand:#F6F7F4; --ink:#13261c; --muted:#5f7268; --card:#ffffff;
+      --gold:#D4A017;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:'Cairo',system-ui,-apple-system,sans-serif;background:var(--sand);color:var(--ink);overflow-x:hidden}
+    a{color:inherit;text-decoration:none}
+    .bg{
+      position:fixed;inset:0;z-index:-2;
+      background:
+        radial-gradient(900px 500px at 10% -10%, rgba(16,169,92,.22), transparent 60%),
+        radial-gradient(700px 400px at 90% 10%, rgba(11,107,58,.18), transparent 60%),
+        linear-gradient(180deg,#f9fbf8 0%, #eef5f1 100%);
+    }
+    .zellige{
+      position:fixed;inset:0;z-index:-1;opacity:.07;
+      background-image:
+        linear-gradient(45deg, var(--green) 25%, transparent 25%),
+        linear-gradient(-45deg, var(--green) 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, var(--green) 75%),
+        linear-gradient(-45deg, transparent 75%, var(--green) 75%);
+      background-size:48px 48px;
+      background-position:0 0,0 24px,24px -24px,-24px 0;
+      mask-image:linear-gradient(180deg,#000 0%,#000 35%,transparent 100%);
+    }
+    .wrap{max-width:1120px;margin:0 auto;padding:24px}
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 0}
+    .brand{display:flex;align-items:center;gap:14px}
+    .logo{width:54px;height:54px;flex:0 0 54px;filter:drop-shadow(0 8px 18px rgba(11,107,58,.25))}
+    .brand h1{margin:0;font-size:28px;line-height:1;color:var(--green);letter-spacing:.5px}
+    .brand p{margin:2px 0 0;color:var(--muted);font-size:13px}
+    .lang{border:1px solid rgba(11,107,58,.2);background:#fff;color:var(--green);padding:10px 16px;border-radius:999px;font-weight:700;cursor:pointer;font-family:inherit}
+    .hero{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:center;padding:28px 0 10px}
+    .badge{display:inline-flex;align-items:center;gap:8px;background:rgba(11,107,58,.1);color:var(--green);padding:8px 14px;border-radius:999px;font-weight:700;font-size:14px}
+    .badge .dot{width:8px;height:8px;border-radius:50%;background:var(--green2);box-shadow:0 0 0 6px rgba(16,169,92,.12)}
+    h2{font-size:52px;line-height:1.15;margin:18px 0 14px;letter-spacing:-.5px}
+    h2 .g{color:var(--green2)}
+    .lead{font-size:19px;line-height:1.9;color:#3f564b;max-width:640px;margin:0 0 28px}
+    .actions{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+    .btn{display:inline-flex;align-items:center;gap:12px;padding:16px 28px;border-radius:18px;font-weight:800;font-size:17px;border:none;cursor:pointer;transition:.2s transform,.2s box-shadow;font-family:inherit}
+    .btn:hover{transform:translateY(-2px)}
+    .btn-primary{background:linear-gradient(135deg,var(--green2),var(--green));color:#fff;box-shadow:0 14px 30px rgba(11,107,58,.28)}
+    .btn-primary svg{width:22px;height:22px}
+    .btn-ghost{background:#fff;color:var(--green);border:1px solid rgba(11,107,58,.18)}
+    .meta{margin-top:18px;color:var(--muted);font-size:14px;display:flex;gap:18px;flex-wrap:wrap}
+    .meta span{display:inline-flex;align-items:center;gap:8px}
+    .phone{
+      background:linear-gradient(180deg,#1a3a2b,#0f241b);border-radius:40px;padding:14px;
+      box-shadow:0 30px 70px rgba(10,35,24,.28);max-width:360px;margin:0 auto;transform:rotate(-2deg);
+    }
+    .screen{background:linear-gradient(180deg,#f7faf8,#eef5f1);border-radius:30px;min-height:560px;padding:22px;position:relative;overflow:hidden}
+    .screen-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:26px}
+    .screen-top .mini{font-weight:800;color:var(--green);font-size:22px}
+    .pill{background:#fff;padding:8px 12px;border-radius:999px;font-size:12px;color:var(--muted);box-shadow:0 4px 10px rgba(0,0,0,.04)}
+    .hello{font-size:26px;font-weight:800;margin:10px 0 4px}
+    .hello-sub{color:var(--muted);margin-bottom:20px}
+    .stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px}
+    .stat{background:#fff;border-radius:18px;padding:14px 10px;text-align:center;box-shadow:0 6px 16px rgba(0,0,0,.04)}
+    .stat .n{font-size:24px;font-weight:800;color:var(--green)}
+    .stat .l{font-size:11px;color:var(--muted);margin-top:4px}
+    .card{background:#fff;border-radius:20px;padding:16px;box-shadow:0 8px 20px rgba(0,0,0,.05);margin-bottom:12px}
+    .card .row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+    .tag{padding:6px 10px;border-radius:999px;font-size:11px;font-weight:800}
+    .tag.red{background:#fde8e8;color:#c0392b}
+    .tag.orange{background:#fff1e3;color:#d97706}
+    .tag.green{background:#e7f7ee;color:#0b8f52}
+    .card h4{margin:10px 0 4px;font-size:16px}
+    .card p{margin:0;color:var(--muted);font-size:13px}
+    .mosque{position:absolute;left:0;right:0;bottom:0;height:170px;opacity:.18;color:var(--green)}
+    .section{padding:34px 0}
+    .section-title{text-align:center;margin-bottom:26px}
+    .section-title h3{font-size:34px;margin:0 0 8px;color:var(--green-dark)}
+    .section-title p{color:var(--muted);margin:0;font-size:17px}
+    .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+    .feature{background:#fff;border:1px solid rgba(11,107,58,.08);border-radius:24px;padding:24px;box-shadow:0 8px 24px rgba(19,38,28,.04)}
+    .icon{width:52px;height:52px;border-radius:16px;background:linear-gradient(135deg,rgba(16,169,92,.18),rgba(11,107,58,.1));color:var(--green);display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+    .icon svg{width:26px;height:26px}
+    .feature h4{margin:0 0 8px;font-size:19px}
+    .feature p{margin:0;color:var(--muted);line-height:1.8;font-size:15px}
+    .contact{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+    .contact-card{background:linear-gradient(135deg,var(--green),#0a5a32);color:#fff;border-radius:30px;padding:32px;position:relative;overflow:hidden}
+    .contact-card h3{margin:0 0 10px;font-size:30px}
+    .contact-card p{margin:0 0 22px;color:rgba(255,255,255,.85);line-height:1.9}
+    .contact-links{display:flex;flex-direction:column;gap:12px}
+    .clink{display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.14);padding:14px 16px;border-radius:16px;backdrop-filter:blur(4px)}
+    .clink:hover{background:rgba(255,255,255,.16)}
+    .clink .ic{width:42px;height:42px;border-radius:12px;background:rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center}
+    .clink svg{width:20px;height:20px}
+    .clink .t{font-weight:700}
+    .clink .s{font-size:13px;color:rgba(255,255,255,.75)}
+    .contact-side{background:#fff;border:1px solid rgba(11,107,58,.08);border-radius:30px;padding:32px}
+    .contact-side h4{margin:0 0 16px;font-size:22px;color:var(--green-dark)}
+    .step{display:flex;gap:14px;margin-bottom:16px}
+    .step .num{width:34px;height:34px;border-radius:10px;background:rgba(16,169,92,.12);color:var(--green);font-weight:800;display:flex;align-items:center;justify-content:center;flex:0 0 34px}
+    .step p{margin:2px 0 0;color:var(--muted);line-height:1.8}
+    footer{padding:28px 0 40px;color:var(--muted);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid rgba(11,107,58,.1);margin-top:10px}
+    @media (max-width:980px){.hero{grid-template-columns:1fr}.phone{max-width:420px;transform:none}.grid{grid-template-columns:repeat(2,1fr)}.contact{grid-template-columns:1fr}h2{font-size:42px}}
+    @media (max-width:600px){.grid{grid-template-columns:1fr}h2{font-size:36px}.lead{font-size:17px}.wrap{padding:18px}.stat-row{gap:8px}}
+  </style>
+</head>
+<body>
+  <div class="bg"></div>
+  <div class="zellige"></div>
+  <div class="wrap">
+    <nav class="nav">
+      <div class="brand">
+        <svg class="logo" viewBox="0 0 100 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#10A95C"/>
+              <stop offset="100%" stop-color="#0B6B3A"/>
+            </linearGradient>
+          </defs>
+          <path d="M50 6C30 6 14 22 14 42c0 26 36 62 36 62s36-36 36-62C86 22 70 6 50 6z" fill="url(#lg)"/>
+          <circle cx="50" cy="42" r="20" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="2"/>
+          <path d="M50 24l2.8 10.8L64 32l-8.6 7 3.2 11-8.6-6.6L41.4 50l3.2-11L36 32l11.2 2.8z" fill="#fff"/>
+          <path d="M50 34v16M42 42h16" stroke="rgba(255,255,255,.35)" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <div>
+          <h1>CASA/V</h1>
+          <p data-ar="منصة مدنية لمدينة الدار البيضاء" data-fr="Plateforme citoyenne pour Casablanca">منصة مدنية لمدينة الدار البيضاء</p>
+        </div>
+      </div>
+      <button class="lang" id="langBtn" onclick="toggleLang()">FR</button>
+    </nav>
+
+    <section class="hero">
+      <div>
+        <div class="badge"><span class="dot"></span><span data-ar="النسخة الرسمية متاحة للتحميل" data-fr="Version officielle disponible">النسخة الرسمية متاحة للتحميل</span></div>
+        <h2 data-ar="بلّغ عن مشكل.<br><span class='g'>خلّي الدار البيضاء خير.</span>" data-fr="Signalez un problème.<br><span class='g'>Rendons Casablanca meilleure.</span>">بلّغ عن مشكل.<br><span class='g'>خلّي الدار البيضاء خير.</span></h2>
+        <p class="lead" data-ar="CASA/V كتربط المواطنين، العمال، والإدارة باش تصلح مشاكل المدينة بسرعة وشفافية: تصوير، تتبع، تدخل، وتقييم." data-fr="CASA/V connecte citoyens, agents et administration pour résoudre les problèmes urbains rapidement et en toute transparence : photo, suivi, intervention et évaluation.">CASA/V كتربط المواطنين، العمال، والإدارة باش تصلح مشاكل المدينة بسرعة وشفافية: تصوير، تتبع، تدخل، وتقييم.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="CASAV-debug.apk" download>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span data-ar="تحميل التطبيق (APK)" data-fr="Télécharger l'app (APK)">تحميل التطبيق (APK)</span>
+          </a>
+          <a class="btn btn-ghost" href="#contact">
+            <span data-ar="تواصل معنا" data-fr="Nous contacter">تواصل معنا</span>
+          </a>
+        </div>
+        <div class="meta">
+          <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span data-ar="آمن وشفاف" data-fr="Sûr & transparent">آمن وشفاف</span></span>
+          <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span data-ar="الدار البيضاء" data-fr="Casablanca">الدار البيضاء</span></span>
+          <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>Android</span>
+        </div>
+      </div>
+
+      <div class="phone" aria-hidden="true">
+        <div class="screen">
+          <div class="screen-top">
+            <div class="mini">CASA/V</div>
+            <div class="pill">Casablanca</div>
+          </div>
+          <div class="hello" data-ar="سلام، مواطن 👋" data-fr="Bonjour, citoyen 👋">سلام، مواطن 👋</div>
+          <div class="hello-sub" data-ar="خلّينا نصلحو المدينة مع بعض" data-fr="Réparons la ville ensemble">خلّينا نصلحو المدينة مع بعض</div>
+          <div class="stat-row">
+            <div class="stat"><div class="n">24</div><div class="l" data-ar="بلاغات" data-fr="Signalements">بلاغات</div></div>
+            <div class="stat"><div class="n">11</div><div class="l" data-ar="تصلاحو" data-fr="Réparés">تصلاحو</div></div>
+            <div class="stat"><div class="n">4.8</div><div class="l" data-ar="تقييم" data-fr="Note">تقييم</div></div>
+          </div>
+          <div class="card">
+            <div class="row"><strong data-ar="حفرة فالطريق" data-fr="Nid-de-poule">حفرة فالطريق</strong><span class="tag red" data-ar="حرج" data-fr="Critique">حرج</span></div>
+            <p data-ar="حي المعاريف · قيد المعالجة" data-fr="Maârif · En cours">حي المعاريف · قيد المعالجة</p>
+          </div>
+          <div class="card">
+            <div class="row"><strong data-ar="مصباح معطّل" data-fr="Lampadaire en panne">مصباح معطّل</strong><span class="tag orange" data-ar="متوسط" data-fr="Moyen">متوسط</span></div>
+            <p data-ar="سيدي بليوط · تم القبول" data-fr="Sidi Belyout · Accepté">سيدي بليوط · تم القبول</p>
+          </div>
+          <div class="card">
+            <div class="row"><strong data-ar="تراكم الأزبال" data-fr="Dépôt de déchets">تراكم الأزبال</strong><span class="tag green" data-ar="تصلاح" data-fr="Réparé">تصلاح</span></div>
+            <p data-ar="عين الشق · تم الإصلاح" data-fr="Aïn Chock · Résolu">عين الشق · تم الإصلاح</p>
+          </div>
+          <svg class="mosque" viewBox="0 0 800 220" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+            <path fill="currentColor" d="M0 220h800v-20H0zM110 200v-70h20v-15h10v15h20v70zm220-10v-90l30-18 30 18v90h-18v-35h-24v35zm250 10v-80h16v-12h10v12h16v80zM430 200v-120l18-55 18 55v120zm-300 0 40-25 40 25m420 0 40-25 40 25M250 120h220v10H250z"/>
+            <circle cx="448" cy="48" r="6" fill="currentColor"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-title">
+        <h3 data-ar="كيفاش خدام؟" data-fr="Comment ça marche ?">كيفاش خدام؟</h3>
+        <p data-ar="أربع خطوات بسيطة باش تبدّل مدينتك" data-fr="Quatre étapes simples pour changer votre ville">أربع خطوات بسيطة باش تبدّل مدينتك</p>
+      </div>
+      <div class="grid">
+        <div class="feature">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></div>
+          <h4 data-ar="صوّر المشكل" data-fr="Photographiez">صوّر المشكل</h4>
+          <p data-ar="التقط صورة واضحة وخلي التطبيق يحدد الموقع تلقائياً." data-fr="Prenez une photo claire et laissez l'app localiser le problème.">التقط صورة واضحة وخلي التطبيق يحدد الموقع تلقائياً.</p>
+        </div>
+        <div class="feature">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div>
+          <h4 data-ar="تتبع الحالة" data-fr="Suivez l'état">تتبع الحالة</h4>
+          <p data-ar="تابع البلاغ ديالك خطوة بخطوة من التبليغ حتى الإصلاح." data-fr="Suivez votre signalement du dépôt jusqu'à la réparation.">تابع البلاغ ديالك خطوة بخطوة من التبليغ حتى الإصلاح.</p>
+        </div>
+        <div class="feature">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+          <h4 data-ar="تعاون حقيقي" data-fr="Collaboration réelle">تعاون حقيقي</h4>
+          <p data-ar="المواطن، العامل، والإدارة خدامين فبلاصة وحدة." data-fr="Citoyens, agents et administration sur une même plateforme.">المواطن، العامل، والإدارة خدامين فبلاصة وحدة.</p>
+        </div>
+        <div class="feature">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+          <h4 data-ar="قيّم الإصلاح" data-fr="Évaluez">قيّم الإصلاح</h4>
+          <p data-ar="عطي رأيك وعاون باش الخدمة تولّي أحسن." data-fr="Donnez votre avis pour améliorer le service.">عطي رأيك وعاون باش الخدمة تولّي أحسن.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="contact">
+        <div class="contact-card">
+          <h3 data-ar="تواصل معنا" data-fr="Contactez-nous">تواصل معنا</h3>
+          <p data-ar="عندك سؤال، اقتراح، ولا بغيتي تبلغ على مشكل فالتطبيق؟ راسلنا مباشرة." data-fr="Une question, une suggestion ou un problème dans l'app ? Contactez-nous directement.">عندك سؤال، اقتراح، ولا بغيتي تبلغ على مشكل فالتطبيق؟ راسلنا مباشرة.</p>
+          <div class="contact-links">
+            <a class="clink" href="mailto:mohamedelharrims@gmail.com?subject=CASA%2FV%20-%20Contact">
+              <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z" fill="none" opacity="0"/><path d="M4 4h16v16H4z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+              <div><div class="t">mohamedelharrims@gmail.com</div><div class="s" data-ar="البريد الإلكتروني" data-fr="E-mail">البريد الإلكتروني</div></div>
+            </a>
+            <a class="clink" href="https://github.com/EH-Mohamed" target="_blank" rel="noopener">
+              <div class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.08 1.83 1.23 1.83 1.23 1.07 1.83 2.8 1.3 3.49 1 .11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.23-3.22-.12-.3-.53-1.52.12-3.17 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6.01 0c2.29-1.55 3.29-1.23 3.29-1.23.65 1.65.24 2.87.12 3.17.77.84 1.23 1.91 1.23 3.22 0 4.61-2.8 5.62-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.21.7.82.58A12 12 0 0 0 12 .5z"/></svg></div>
+              <div><div class="t">github.com/EH-Mohamed</div><div class="s">GitHub</div></div>
+            </a>
+          </div>
+        </div>
+        <div class="contact-side">
+          <h4 data-ar="طريقة التثبيت" data-fr="Installation">طريقة التثبيت</h4>
+          <div class="step"><div class="num">1</div><p data-ar="حمّل ملف <b>CASAV-debug.apk</b> من الزر فوق." data-fr="Téléchargez le fichier <b>CASAV-debug.apk</b> via le bouton ci-dessus.">حمّل ملف <b>CASAV-debug.apk</b> من الزر فوق.</p></div>
+          <div class="step"><div class="num">2</div><p data-ar="فتح الملف وفعّل <b>التثبيت من مصادر غير معروفة</b> إذا طلب الهاتف." data-fr="Ouvrez le fichier et autorisez <b>l'installation depuis des sources inconnues</b> si demandé.">فتح الملف وفعّل <b>التثبيت من مصادر غير معروفة</b> إذا طلب الهاتف.</p></div>
+          <div class="step"><div class="num">3</div><p data-ar="سجّل حسابك وبدأ بلّغ على مشاكل مدينتك." data-fr="Créez votre compte et commencez à signaler les problèmes.">سجّل حسابك وبدأ بلّغ على مشاكل مدينتك.</p></div>
+          <div style="margin-top:22px;padding:16px;background:#f6fbf8;border-radius:16px;color:var(--muted);line-height:1.8;font-size:14px" data-ar="<b style='color:var(--green)'>ملاحظة:</b> خاص تفعيل Firebase (Auth + Firestore) باش يسالي تسجيل الدخول 100%." data-fr="<b style='color:var(--green)'>Note :</b> Firebase (Auth + Firestore) doit être activé pour que la connexion fonctionne à 100%."><b style='color:var(--green)'>ملاحظة:</b> خاص تفعيل Firebase (Auth + Firestore) باش يسالي تسجيل الدخول 100%.</div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div>© 2026 CASA/V — <span data-ar="الدار البيضاء" data-fr="Casablanca">الدار البيضاء</span></div>
+      <div data-ar="طوّر بواسطة <b>Mohamed ELharrims</b>" data-fr="Développé par <b>Mohamed ELharrims</b>">طوّر بواسطة <b>Mohamed ELharrims</b></div>
+    </footer>
+  </div>
+
+  <script>
+    let lang = 'ar';
+    function toggleLang(){
+      lang = lang === 'ar' ? 'fr' : 'ar';
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+      document.getElementById('langBtn').textContent = lang === 'ar' ? 'FR' : 'AR';
+      document.querySelectorAll('[data-ar]').forEach(el => {
+        const v = el.getAttribute('data-' + lang);
+        if(v) el.innerHTML = v;
+      });
+    }
+  </script>
+</body>
+</html>
