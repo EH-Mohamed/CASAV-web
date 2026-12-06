@@ -1,31 +1,77 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CASA/V - حمّل التطبيق</title>
-  <meta name="description" content="CASA/V تطبيق مدني لمدينة الدار البيضاء - بلّغ، تابع، وأصلح." />
+  <title>CASA/V - ???? ??? ???? ???? ???????</title>
+  <meta name="description" content="CASA/V ????? ????? ?????? ????? ???????: ???? ??????? ??? ??????? ?????? ?? ?????? ???????? ?????? ??????? ????? ???????. ????? APK ????." />
+  <meta name="keywords" content="CASA/V, Casablanca, ????? ???????, signalement, ????, ???????, ?????, Maroc" />
+  <meta name="theme-color" content="#0B6B3A" />
+  <meta name="robots" content="index,follow,max-image-preview:large" />
+  <meta name="author" content="Mohamed ELharrims" />
+  <meta name="apple-mobile-web-app-title" content="CASA/V" />
+  <meta name="application-name" content="CASA/V" />
+  <link rel="canonical" href="https://casav.vercel.app/" />
+  <link rel="icon" href="/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
+  <link rel="manifest" href="/manifest.json" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="CASA/V" />
+  <meta property="og:title" content="CASA/V - ????? ??????? ??? ????" />
+  <meta property="og:description" content="???? ????? ?????? ????? ???????: ???? ??? ???????? ???? ???????? ????? ??????. ???? ??????? ????." />
+  <meta property="og:url" content="https://casav.vercel.app/" />
+  <meta property="og:image" content="https://casav.vercel.app/icon-512.png" />
+  <meta property="og:image:width" content="512" />
+  <meta property="og:image:height" content="512" />
+  <meta property="og:image:alt" content="CASA/V - ????? ????? ????? ???????" />
+  <meta property="og:locale" content="ar_MA" />
+  <meta property="og:locale:alternate" content="fr_FR" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="CASA/V - ????? ??????? ??? ????" />
+  <meta name="twitter:description" content="???? ??? ???????? ???? ???????? ????? ??????. ????? CASA/V ?????? ????? ???????." />
+  <meta name="twitter:image" content="https://casav.vercel.app/icon-512.png" />
+  <meta name="twitter:image:alt" content="CASA/V" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "MobileApplication",
+    "name": "CASA/V",
+    "operatingSystem": "Android",
+    "applicationCategory": "UtilitiesApplication",
+    "description": "????? ????? ?????? ????? ??????? ??????? ?? ??????? ????? ???????.",
+    "url": "https://casav.vercel.app/",
+    "downloadUrl": "https://casav.vercel.app/CASAV-debug.zip",
+    "image": "https://casav.vercel.app/icon-512.png",
+    "author": {
+      "@type": "Person",
+      "name": "Mohamed ELharrims"
+    }
+  }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root{
       --green:#0B6B3A; --green2:#10A95C; --green-dark:#063d22;
       --sand:#F6F7F4; --ink:#13261c; --muted:#5f7268; --card:#ffffff;
-      --gold:#D4A017;
+      --gold:#D4A017; --paper:#fbfaf6;
     }
     *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
     body{margin:0;font-family:'Cairo',system-ui,-apple-system,sans-serif;background:var(--sand);color:var(--ink);overflow-x:hidden}
     a{color:inherit;text-decoration:none}
+    .hand{font-family:'Caveat','Aref Ruqaa',cursive}
     .bg{
-      position:fixed;inset:0;z-index:-2;
+      position:fixed;inset:0;z-index:-3;
       background:
         radial-gradient(900px 500px at 10% -10%, rgba(16,169,92,.22), transparent 60%),
         radial-gradient(700px 400px at 90% 10%, rgba(11,107,58,.18), transparent 60%),
         linear-gradient(180deg,#f9fbf8 0%, #eef5f1 100%);
     }
     .zellige{
-      position:fixed;inset:0;z-index:-1;opacity:.07;
+      position:fixed;inset:0;z-index:-2;opacity:.07;
       background-image:
         linear-gradient(45deg, var(--green) 25%, transparent 25%),
         linear-gradient(-45deg, var(--green) 25%, transparent 25%),
@@ -33,21 +79,27 @@
         linear-gradient(-45deg, transparent 75%, var(--green) 75%);
       background-size:48px 48px;
       background-position:0 0,0 24px,24px -24px,-24px 0;
-      mask-image:linear-gradient(180deg,#000 0%,#000 35%,transparent 100%);
+      mask-image:linear-gradient(180deg,#000 0%,#000 40%,transparent 100%);
     }
-    .wrap{max-width:1120px;margin:0 auto;padding:24px}
+    .blob{position:fixed;border-radius:50%;filter:blur(2px);z-index:-1;opacity:.55;animation:float 10s ease-in-out infinite}
+    .blob.b1{width:260px;height:260px;right:-60px;top:120px;background:radial-gradient(circle at 30% 30%, #5fe2a1, #0b6b3a)}
+    .blob.b2{width:180px;height:180px;left:6%;top:55%;background:radial-gradient(circle at 30% 30%, #ffe39a, #d4a017);animation-delay:-3s}
+    @keyframes float{0%,100%{transform:translateY(0) translateX(0)}50%{transform:translateY(-18px) translateX(8px)}}
+    .wrap{max-width:1180px;margin:0 auto;padding:24px}
     .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 0}
     .brand{display:flex;align-items:center;gap:14px}
-    .logo{width:54px;height:54px;flex:0 0 54px;filter:drop-shadow(0 8px 18px rgba(11,107,58,.25))}
-    .brand h1{margin:0;font-size:28px;line-height:1;color:var(--green);letter-spacing:.5px}
+    .logo{width:58px;height:58px;flex:0 0 58px;filter:drop-shadow(0 10px 20px rgba(11,107,58,.28));border-radius:18px}
+    .brand h1{margin:0;font-size:30px;line-height:1;color:var(--green);letter-spacing:.5px}
     .brand p{margin:2px 0 0;color:var(--muted);font-size:13px}
+    .nav-actions{display:flex;gap:10px;align-items:center}
     .lang{border:1px solid rgba(11,107,58,.2);background:#fff;color:var(--green);padding:10px 16px;border-radius:999px;font-weight:700;cursor:pointer;font-family:inherit}
-    .hero{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:center;padding:28px 0 10px}
+    .hero{display:grid;grid-template-columns:1.05fr .95fr;gap:28px;align-items:center;padding:24px 0 10px}
     .badge{display:inline-flex;align-items:center;gap:8px;background:rgba(11,107,58,.1);color:var(--green);padding:8px 14px;border-radius:999px;font-weight:700;font-size:14px}
     .badge .dot{width:8px;height:8px;border-radius:50%;background:var(--green2);box-shadow:0 0 0 6px rgba(16,169,92,.12)}
-    h2{font-size:52px;line-height:1.15;margin:18px 0 14px;letter-spacing:-.5px}
+    h2{font-size:56px;line-height:1.1;margin:18px 0 10px;letter-spacing:-.5px}
     h2 .g{color:var(--green2)}
-    .lead{font-size:19px;line-height:1.9;color:#3f564b;max-width:640px;margin:0 0 28px}
+    .slogan{font-size:34px;color:#1f5a41;margin:0 0 14px;line-height:1.2;transform:rotate(-1.5deg);display:inline-block}
+    .lead{font-size:19px;line-height:1.9;color:#3f564b;max-width:660px;margin:0 0 28px}
     .actions{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
     .btn{display:inline-flex;align-items:center;gap:12px;padding:16px 28px;border-radius:18px;font-weight:800;font-size:17px;border:none;cursor:pointer;transition:.2s transform,.2s box-shadow;font-family:inherit}
     .btn:hover{transform:translateY(-2px)}
@@ -56,39 +108,72 @@
     .btn-ghost{background:#fff;color:var(--green);border:1px solid rgba(11,107,58,.18)}
     .meta{margin-top:18px;color:var(--muted);font-size:14px;display:flex;gap:18px;flex-wrap:wrap}
     .meta span{display:inline-flex;align-items:center;gap:8px}
+
+    .showcase{position:relative;min-height:620px;display:flex;align-items:center;justify-content:center;perspective:1400px}
+    .glow{position:absolute;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle, rgba(78,227,154,.35), rgba(11,107,58,.05) 60%, transparent 72%);filter:blur(6px);animation:pulse 5s ease-in-out infinite}
+    @keyframes pulse{0%,100%{transform:scale(1);opacity:.9}50%{transform:scale(1.08);opacity:1}}
+    .crystal{position:relative;width:390px;height:700px;transform-style:preserve-3d;transform:rotateY(-18deg) rotateX(8deg) rotateZ(-2deg);animation:hover3d 7s ease-in-out infinite}
+    @keyframes hover3d{0%,100%{transform:rotateY(-18deg) rotateX(8deg) rotateZ(-2deg) translateY(0)}50%{transform:rotateY(-10deg) rotateX(4deg) rotateZ(-1deg) translateY(-14px)}}
+    .crystal .shadow{position:absolute;left:10%;right:10%;bottom:10px;height:40px;background:rgba(10,35,24,.25);filter:blur(18px);border-radius:50%;transform:translateZ(-120px)}
     .phone{
-      background:linear-gradient(180deg,#1a3a2b,#0f241b);border-radius:40px;padding:14px;
-      box-shadow:0 30px 70px rgba(10,35,24,.28);max-width:360px;margin:0 auto;transform:rotate(-2deg);
+      position:absolute;inset:0;margin:auto;width:320px;height:650px;border-radius:46px;padding:12px;
+      background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,.12)) padding-box,
+                 linear-gradient(145deg,rgba(255,255,255,.95),rgba(120,255,190,.35),rgba(255,255,255,.25),rgba(212,160,23,.35)) border-box;
+      border:2px solid transparent;
+      box-shadow:0 35px 80px rgba(10,35,24,.35), 0 2px 0 rgba(255,255,255,.8) inset, 0 -10px 30px rgba(11,107,58,.15) inset;
+      backdrop-filter: blur(10px);
+      transform:translateZ(40px);
     }
-    .screen{background:linear-gradient(180deg,#f7faf8,#eef5f1);border-radius:30px;min-height:560px;padding:22px;position:relative;overflow:hidden}
-    .screen-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:26px}
-    .screen-top .mini{font-weight:800;color:var(--green);font-size:22px}
+    .phone:before{content:"";position:absolute;top:14px;left:50%;transform:translateX(-50%);width:110px;height:28px;background:#163a2a;border-radius:20px;z-index:5}
+    .phone:after{content:"";position:absolute;inset:6px;border-radius:40px;background:linear-gradient(130deg,rgba(255,255,255,.55),transparent 28%,transparent 70%,rgba(255,255,255,.18));pointer-events:none;z-index:6}
+    .screen{background:linear-gradient(180deg,#f7faf8,#eef5f1);border-radius:36px;height:100%;padding:22px 18px;position:relative;overflow:hidden}
+    .screen-top{display:flex;justify-content:space-between;align-items:center;margin:18px 0 22px}
+    .screen-top .mini{font-weight:800;color:var(--green);font-size:24px}
     .pill{background:#fff;padding:8px 12px;border-radius:999px;font-size:12px;color:var(--muted);box-shadow:0 4px 10px rgba(0,0,0,.04)}
-    .hello{font-size:26px;font-weight:800;margin:10px 0 4px}
-    .hello-sub{color:var(--muted);margin-bottom:20px}
-    .stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px}
-    .stat{background:#fff;border-radius:18px;padding:14px 10px;text-align:center;box-shadow:0 6px 16px rgba(0,0,0,.04)}
-    .stat .n{font-size:24px;font-weight:800;color:var(--green)}
-    .stat .l{font-size:11px;color:var(--muted);margin-top:4px}
-    .card{background:#fff;border-radius:20px;padding:16px;box-shadow:0 8px 20px rgba(0,0,0,.05);margin-bottom:12px}
+    .hello{font-size:26px;font-weight:800;margin:8px 0 4px}
+    .hello-sub{color:var(--muted);margin-bottom:18px;font-size:14px}
+    .stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px}
+    .stat{background:#fff;border-radius:16px;padding:12px 8px;text-align:center;box-shadow:0 6px 16px rgba(0,0,0,.04)}
+    .stat .n{font-size:22px;font-weight:800;color:var(--green)}
+    .stat .l{font-size:10px;color:var(--muted);margin-top:4px}
+    .card{background:#fff;border-radius:18px;padding:14px;box-shadow:0 8px 20px rgba(0,0,0,.05);margin-bottom:10px}
     .card .row{display:flex;justify-content:space-between;align-items:center;gap:10px}
-    .tag{padding:6px 10px;border-radius:999px;font-size:11px;font-weight:800}
+    .tag{padding:6px 10px;border-radius:999px;font-size:10px;font-weight:800}
     .tag.red{background:#fde8e8;color:#c0392b}
     .tag.orange{background:#fff1e3;color:#d97706}
     .tag.green{background:#e7f7ee;color:#0b8f52}
-    .card h4{margin:10px 0 4px;font-size:16px}
-    .card p{margin:0;color:var(--muted);font-size:13px}
-    .mosque{position:absolute;left:0;right:0;bottom:0;height:170px;opacity:.18;color:var(--green)}
-    .section{padding:34px 0}
-    .section-title{text-align:center;margin-bottom:26px}
-    .section-title h3{font-size:34px;margin:0 0 8px;color:var(--green-dark)}
-    .section-title p{color:var(--muted);margin:0;font-size:17px}
+    .card h4{margin:10px 0 4px;font-size:15px}
+    .card p{margin:0;color:var(--muted);font-size:12px}
+    .mosque{position:absolute;left:0;right:0;bottom:0;height:150px;opacity:.18;color:var(--green)}
+    .float-note{position:absolute;background:#fff;border:1px solid rgba(11,107,58,.12);padding:10px 14px;border-radius:16px;box-shadow:0 12px 28px rgba(19,38,28,.12);font-weight:700;color:var(--green-dark);font-size:14px;white-space:nowrap}
+    .float-note.n1{top:40px;right:0;transform:translateZ(90px) rotate(-4deg)}
+    .float-note.n2{bottom:120px;left:-10px;transform:translateZ(90px) rotate(3deg)}
+    .float-note.n3{top:46%;left:-40px;transform:translateZ(70px) rotate(-2deg)}
+    .float-note span{color:var(--green2)}
+
+    .section{padding:38px 0}
+    .section-title{text-align:center;margin-bottom:28px}
+    .section-title h3{font-size:40px;margin:0 0 8px;color:var(--green-dark)}
+    .section-title p{color:var(--muted);margin:0;font-size:18px}
     .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-    .feature{background:#fff;border:1px solid rgba(11,107,58,.08);border-radius:24px;padding:24px;box-shadow:0 8px 24px rgba(19,38,28,.04)}
+    .feature{background:#fff;border:1px solid rgba(11,107,58,.08);border-radius:24px;padding:24px;box-shadow:0 8px 24px rgba(19,38,28,.04);transition:.2s transform}
+    .feature:hover{transform:translateY(-4px)}
     .icon{width:52px;height:52px;border-radius:16px;background:linear-gradient(135deg,rgba(16,169,92,.18),rgba(11,107,58,.1));color:var(--green);display:flex;align-items:center;justify-content:center;margin-bottom:14px}
     .icon svg{width:26px;height:26px}
     .feature h4{margin:0 0 8px;font-size:19px}
     .feature p{margin:0;color:var(--muted);line-height:1.8;font-size:15px}
+
+    .glass-band{background:linear-gradient(135deg,rgba(11,107,58,.92),rgba(16,169,92,.85));color:#fff;border-radius:34px;padding:30px;box-shadow:0 20px 50px rgba(11,107,58,.25);display:grid;grid-template-columns:1.2fr .8fr;gap:20px;align-items:center;overflow:hidden;position:relative}
+    .glass-band:before{content:"";position:absolute;width:260px;height:260px;border-radius:50%;background:rgba(255,255,255,.12);top:-80px;left:-60px}
+    .glass-band h3{margin:0 0 10px;font-size:34px}
+    .glass-band p{margin:0;color:rgba(255,255,255,.9);line-height:1.9;font-size:17px}
+    .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+    .chip{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.2);padding:10px 14px;border-radius:999px;font-weight:700;font-size:14px}
+    .mini-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+    .mini-stat{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);border-radius:20px;padding:18px}
+    .mini-stat .n{font-size:28px;font-weight:800}
+    .mini-stat .l{font-size:13px;color:rgba(255,255,255,.85);margin-top:4px}
+
     .contact{display:grid;grid-template-columns:1fr 1fr;gap:20px}
     .contact-card{background:linear-gradient(135deg,var(--green),#0a5a32);color:#fff;border-radius:30px;padding:32px;position:relative;overflow:hidden}
     .contact-card h3{margin:0 0 10px;font-size:30px}
@@ -106,128 +191,159 @@
     .step .num{width:34px;height:34px;border-radius:10px;background:rgba(16,169,92,.12);color:var(--green);font-weight:800;display:flex;align-items:center;justify-content:center;flex:0 0 34px}
     .step p{margin:2px 0 0;color:var(--muted);line-height:1.8}
     footer{padding:28px 0 40px;color:var(--muted);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid rgba(11,107,58,.1);margin-top:10px}
-    @media (max-width:980px){.hero{grid-template-columns:1fr}.phone{max-width:420px;transform:none}.grid{grid-template-columns:repeat(2,1fr)}.contact{grid-template-columns:1fr}h2{font-size:42px}}
-    @media (max-width:600px){.grid{grid-template-columns:1fr}h2{font-size:36px}.lead{font-size:17px}.wrap{padding:18px}.stat-row{gap:8px}}
+
+    .reveal{opacity:0;transform:translateY(28px) scale(.98);transition:opacity .8s ease, transform .8s cubic-bezier(.2,.8,.2,1)}
+    .reveal.show{opacity:1;transform:translateY(0) scale(1)}
+    .hero-reveal{opacity:0;transform:translateY(40px) scale(.96);filter:blur(6px);transition:opacity 1s ease, transform 1s cubic-bezier(.2,.8,.2,1), filter 1s ease}
+    .hero-reveal.show{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}
+
+    @media (max-width:980px){.hero{grid-template-columns:1fr}.showcase{min-height:640px}.grid{grid-template-columns:repeat(2,1fr)}.contact,.glass-band{grid-template-columns:1fr}h2{font-size:44px}.float-note.n3{left:0}}
+    @media (max-width:600px){.grid,.mini-stats{grid-template-columns:1fr}h2{font-size:38px}.slogan{font-size:28px}.lead{font-size:17px}.wrap{padding:18px}.crystal{width:320px;height:620px;transform:none;animation:none}.phone{width:290px;height:590px}.float-note{display:none}}
   </style>
 </head>
 <body>
   <div class="bg"></div>
   <div class="zellige"></div>
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
   <div class="wrap">
-    <nav class="nav">
+    <nav class="nav reveal">
       <div class="brand">
-        <svg class="logo" viewBox="0 0 100 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <defs>
-            <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#10A95C"/>
-              <stop offset="100%" stop-color="#0B6B3A"/>
-            </linearGradient>
-          </defs>
-          <path d="M50 6C30 6 14 22 14 42c0 26 36 62 36 62s36-36 36-62C86 22 70 6 50 6z" fill="url(#lg)"/>
-          <circle cx="50" cy="42" r="20" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="2"/>
-          <path d="M50 24l2.8 10.8L64 32l-8.6 7 3.2 11-8.6-6.6L41.4 50l3.2-11L36 32l11.2 2.8z" fill="#fff"/>
-          <path d="M50 34v16M42 42h16" stroke="rgba(255,255,255,.35)" stroke-width="1.5" stroke-linecap="round"/>
-        </svg>
+        <img class="logo" src="/icon-192.png" alt="CASA/V logo" width="58" height="58" />
         <div>
           <h1>CASA/V</h1>
-          <p data-ar="منصة مدنية لمدينة الدار البيضاء" data-fr="Plateforme citoyenne pour Casablanca">منصة مدنية لمدينة الدار البيضاء</p>
+          <p data-ar="???? ????? ?????? ????? ???????" data-fr="Plateforme citoyenne pour Casablanca">???? ????? ?????? ????? ???????</p>
         </div>
       </div>
-      <button class="lang" id="langBtn" onclick="toggleLang()">FR</button>
+      <div class="nav-actions">
+        <button class="lang" id="langBtn" onclick="toggleLang()">FR</button>
+      </div>
     </nav>
 
     <section class="hero">
-      <div>
-        <div class="badge"><span class="dot"></span><span data-ar="النسخة الرسمية متاحة للتحميل" data-fr="Version officielle disponible">النسخة الرسمية متاحة للتحميل</span></div>
-        <h2 data-ar="بلّغ عن مشكل.<br><span class='g'>خلّي الدار البيضاء خير.</span>" data-fr="Signalez un problème.<br><span class='g'>Rendons Casablanca meilleure.</span>">بلّغ عن مشكل.<br><span class='g'>خلّي الدار البيضاء خير.</span></h2>
-        <p class="lead" data-ar="CASA/V كتربط المواطنين، العمال، والإدارة باش تصلح مشاكل المدينة بسرعة وشفافية: تصوير، تتبع، تدخل، وتقييم." data-fr="CASA/V connecte citoyens, agents et administration pour résoudre les problèmes urbains rapidement et en toute transparence : photo, suivi, intervention et évaluation.">CASA/V كتربط المواطنين، العمال، والإدارة باش تصلح مشاكل المدينة بسرعة وشفافية: تصوير، تتبع، تدخل، وتقييم.</p>
+      <div class="reveal">
+        <div class="badge"><span class="dot"></span><span data-ar="?????? ??????? ????? ???????" data-fr="Version officielle disponible">?????? ??????? ????? ???????</span></div>
+        <h2 data-ar="???? ???? ????.<br><span class='g'>???? ????? ??????? ????.</span>" data-fr="Faites entendre votre voix.<br><span class='g'>Faites briller Casablanca.</span>">???? ???? ????.<br><span class='g'>???? ????? ??????? ????.</span></h2>
+        <div class="slogan hand" data-ar="????? ??????? ??? ????" data-fr="Casablanca entre vos mains">????? ??????? ??? ????</div>
+        <p class="lead" data-ar="CASA/V ????? ???????? ??????? ???????? ?????? ????: ???? ??????? ???? ???????? ??? ?????? ???? ????? ??? ???????? ????? ?????? ???????." data-fr="CASA/V r?unit citoyens, agents et administration en un seul endroit : photo du probl?me, localisation, suivi ?tape par ?tape jusqu'? la r?paration, puis ?valuation en toute transparence.">CASA/V ????? ???????? ??????? ???????? ?????? ????: ???? ??????? ???? ???????? ??? ?????? ???? ????? ??? ???????? ????? ?????? ???????.</p>
         <div class="actions">
-          <a class="btn btn-primary" href="CASAV-debug.zip" download>
+          <a class="btn btn-primary" href="/CASAV-debug.zip" download>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-            <span data-ar="تحميل التطبيق (ZIP)" data-fr="Télécharger l'app (ZIP)">تحميل التطبيق (ZIP)</span>
+            <span data-ar="???? ??????? (ZIP)" data-fr="T?l?charger l'app (ZIP)">???? ??????? (ZIP)</span>
           </a>
           <a class="btn btn-ghost" href="#contact">
-            <span data-ar="تواصل معنا" data-fr="Nous contacter">تواصل معنا</span>
+            <span data-ar="????? ????" data-fr="Nous contacter">????? ????</span>
           </a>
         </div>
         <div class="meta">
-          <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span data-ar="آمن وشفاف" data-fr="Sûr & transparent">آمن وشفاف</span></span>
-          <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span data-ar="الدار البيضاء" data-fr="Casablanca">الدار البيضاء</span></span>
-          <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>Android</span>
+          <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span data-ar="??? ?????" data-fr="S?r & transparent">??? ?????</span></span>
+          <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span data-ar="????? ???????" data-fr="Casablanca">????? ???????</span></span>
+          <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>Android APK</span>
         </div>
       </div>
 
-      <div class="phone" aria-hidden="true">
-        <div class="screen">
-          <div class="screen-top">
-            <div class="mini">CASA/V</div>
-            <div class="pill">Casablanca</div>
+      <div class="showcase hero-reveal" id="heroShow">
+        <div class="glow"></div>
+        <div class="crystal">
+          <div class="shadow"></div>
+          <div class="float-note n1 hand" data-ar="?? ???? ?????" data-fr="?? Photo & signalement">?? ???? ?????</div>
+          <div class="float-note n2 hand" data-ar="? ???? ???????" data-fr="? ?valuez la r?paration">? ???? ???????</div>
+          <div class="float-note n3 hand" data-ar="?? ???? <span>????? ???????</span>" data-fr="?? Suivi en <span>temps r?el</span>">?? ???? <span>????? ???????</span></div>
+          <div class="phone" aria-hidden="true">
+            <div class="screen">
+              <div class="screen-top">
+                <div class="mini">CASA/V</div>
+                <div class="pill">Casablanca</div>
+              </div>
+              <div class="hello" data-ar="????? ????? ??" data-fr="Bonjour, citoyen ??">????? ????? ??</div>
+              <div class="hello-sub" data-ar="?????? ????? ??????? ?? ???" data-fr="R?parons la ville ensemble">?????? ????? ??????? ?? ???</div>
+              <div class="stat-row">
+                <div class="stat"><div class="n">24</div><div class="l" data-ar="??????" data-fr="Signalements">??????</div></div>
+                <div class="stat"><div class="n">11</div><div class="l" data-ar="??????" data-fr="R?par?s">??????</div></div>
+                <div class="stat"><div class="n">4.8</div><div class="l" data-ar="?????" data-fr="Note">?????</div></div>
+              </div>
+              <div class="card">
+                <div class="row"><strong data-ar="???? ???????" data-fr="Nid-de-poule">???? ???????</strong><span class="tag red" data-ar="???" data-fr="Critique">???</span></div>
+                <p data-ar="?? ???????? ? ??? ????????" data-fr="Ma?rif ? En cours">?? ???????? ? ??? ????????</p>
+              </div>
+              <div class="card">
+                <div class="row"><strong data-ar="????? ?????" data-fr="Lampadaire en panne">????? ?????</strong><span class="tag orange" data-ar="?????" data-fr="Moyen">?????</span></div>
+                <p data-ar="???? ????? ? ?? ??????" data-fr="Sidi Belyout ? Accept?">???? ????? ? ?? ??????</p>
+              </div>
+              <div class="card">
+                <div class="row"><strong data-ar="????? ???????" data-fr="D?p?t de d?chets">????? ???????</strong><span class="tag green" data-ar="?????" data-fr="R?par?">?????</span></div>
+                <p data-ar="??? ???? ? ?? ???????" data-fr="A?n Chock ? R?solu">??? ???? ? ?? ???????</p>
+              </div>
+              <svg class="mosque" viewBox="0 0 800 220" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+                <path fill="currentColor" d="M0 220h800v-20H0zM110 200v-70h20v-15h10v15h20v70zm220-10v-90l30-18 30 18v90h-18v-35h-24v35zm250 10v-80h16v-12h10v12h16v80zM430 200v-120l18-55 18 55v120zm-300 0 40-25 40 25m420 0 40-25 40 25M250 120h220v10H250z"/>
+                <circle cx="448" cy="48" r="6" fill="currentColor"/>
+              </svg>
+            </div>
           </div>
-          <div class="hello" data-ar="سلام، مواطن 👋" data-fr="Bonjour, citoyen 👋">سلام، مواطن 👋</div>
-          <div class="hello-sub" data-ar="خلّينا نصلحو المدينة مع بعض" data-fr="Réparons la ville ensemble">خلّينا نصلحو المدينة مع بعض</div>
-          <div class="stat-row">
-            <div class="stat"><div class="n">24</div><div class="l" data-ar="بلاغات" data-fr="Signalements">بلاغات</div></div>
-            <div class="stat"><div class="n">11</div><div class="l" data-ar="تصلاحو" data-fr="Réparés">تصلاحو</div></div>
-            <div class="stat"><div class="n">4.8</div><div class="l" data-ar="تقييم" data-fr="Note">تقييم</div></div>
-          </div>
-          <div class="card">
-            <div class="row"><strong data-ar="حفرة فالطريق" data-fr="Nid-de-poule">حفرة فالطريق</strong><span class="tag red" data-ar="حرج" data-fr="Critique">حرج</span></div>
-            <p data-ar="حي المعاريف · قيد المعالجة" data-fr="Maârif · En cours">حي المعاريف · قيد المعالجة</p>
-          </div>
-          <div class="card">
-            <div class="row"><strong data-ar="مصباح معطّل" data-fr="Lampadaire en panne">مصباح معطّل</strong><span class="tag orange" data-ar="متوسط" data-fr="Moyen">متوسط</span></div>
-            <p data-ar="سيدي بليوط · تم القبول" data-fr="Sidi Belyout · Accepté">سيدي بليوط · تم القبول</p>
-          </div>
-          <div class="card">
-            <div class="row"><strong data-ar="تراكم الأزبال" data-fr="Dépôt de déchets">تراكم الأزبال</strong><span class="tag green" data-ar="تصلاح" data-fr="Réparé">تصلاح</span></div>
-            <p data-ar="عين الشق · تم الإصلاح" data-fr="Aïn Chock · Résolu">عين الشق · تم الإصلاح</p>
-          </div>
-          <svg class="mosque" viewBox="0 0 800 220" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-            <path fill="currentColor" d="M0 220h800v-20H0zM110 200v-70h20v-15h10v15h20v70zm220-10v-90l30-18 30 18v90h-18v-35h-24v35zm250 10v-80h16v-12h10v12h16v80zM430 200v-120l18-55 18 55v120zm-300 0 40-25 40 25m420 0 40-25 40 25M250 120h220v10H250z"/>
-            <circle cx="448" cy="48" r="6" fill="currentColor"/>
-          </svg>
         </div>
       </div>
     </section>
 
     <section class="section">
-      <div class="section-title">
-        <h3 data-ar="كيفاش خدام؟" data-fr="Comment ça marche ?">كيفاش خدام؟</h3>
-        <p data-ar="أربع خطوات بسيطة باش تبدّل مدينتك" data-fr="Quatre étapes simples pour changer votre ville">أربع خطوات بسيطة باش تبدّل مدينتك</p>
+      <div class="section-title reveal">
+        <h3 data-ar="????? ?????" data-fr="Comment ?a marche ?">????? ?????</h3>
+        <p data-ar="???? ????? ????? ??? ????? ??????" data-fr="Quatre ?tapes simples pour changer votre ville">???? ????? ????? ??? ????? ??????</p>
       </div>
       <div class="grid">
-        <div class="feature">
+        <div class="feature reveal">
           <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></div>
-          <h4 data-ar="صوّر المشكل" data-fr="Photographiez">صوّر المشكل</h4>
-          <p data-ar="التقط صورة واضحة وخلي التطبيق يحدد الموقع تلقائياً." data-fr="Prenez une photo claire et laissez l'app localiser le problème.">التقط صورة واضحة وخلي التطبيق يحدد الموقع تلقائياً.</p>
+          <h4 data-ar="???? ??????" data-fr="Photographiez">???? ??????</h4>
+          <p data-ar="????? ???? ????? ???? ??????? ???? ?????? ????????." data-fr="Prenez une photo claire et laissez l'app localiser le probl?me.">????? ???? ????? ???? ??????? ???? ?????? ????????.</p>
         </div>
-        <div class="feature">
+        <div class="feature reveal">
           <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div>
-          <h4 data-ar="تتبع الحالة" data-fr="Suivez l'état">تتبع الحالة</h4>
-          <p data-ar="تابع البلاغ ديالك خطوة بخطوة من التبليغ حتى الإصلاح." data-fr="Suivez votre signalement du dépôt jusqu'à la réparation.">تابع البلاغ ديالك خطوة بخطوة من التبليغ حتى الإصلاح.</p>
+          <h4 data-ar="????? ??????" data-fr="Suivez l'?tat">????? ??????</h4>
+          <p data-ar="???? ?????? ????? ???? ????? ?? ??????? ??? ???????." data-fr="Suivez votre signalement du d?p?t jusqu'? la r?paration.">???? ?????? ????? ???? ????? ?? ??????? ??? ???????.</p>
         </div>
-        <div class="feature">
+        <div class="feature reveal">
           <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
-          <h4 data-ar="تعاون حقيقي" data-fr="Collaboration réelle">تعاون حقيقي</h4>
-          <p data-ar="المواطن، العامل، والإدارة خدامين فبلاصة وحدة." data-fr="Citoyens, agents et administration sur une même plateforme.">المواطن، العامل، والإدارة خدامين فبلاصة وحدة.</p>
+          <h4 data-ar="????? ?????" data-fr="Collaboration r?elle">????? ?????</h4>
+          <p data-ar="???????? ??????? ???????? ?????? ?????? ????." data-fr="Citoyens, agents et administration sur une m?me plateforme.">???????? ??????? ???????? ?????? ?????? ????.</p>
         </div>
-        <div class="feature">
+        <div class="feature reveal">
           <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
-          <h4 data-ar="قيّم الإصلاح" data-fr="Évaluez">قيّم الإصلاح</h4>
-          <p data-ar="عطي رأيك وعاون باش الخدمة تولّي أحسن." data-fr="Donnez votre avis pour améliorer le service.">عطي رأيك وعاون باش الخدمة تولّي أحسن.</p>
+          <h4 data-ar="???? ???????" data-fr="?valuez">???? ???????</h4>
+          <p data-ar="??? ???? ????? ??? ?????? ????? ????." data-fr="Donnez votre avis pour am?liorer le service.">??? ???? ????? ??? ?????? ????? ????.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="glass-band reveal">
+        <div>
+          <h3 class="hand" data-ar="???? ?? ??? ?????" data-fr="Plus qu'une simple application">???? ?? ??? ?????</h3>
+          <p data-ar="????? ????? ???????? ?????????? ????? ???? ????? ???????? ???????? ???? ??????? ?????? ??? ???????. ???? ????? ??? ???? ????? ??????." data-fr="Interface moderne en arabe et fran?ais, carte de Casablanca, notifications, suivi d'?tat et ?valuation apr?s r?paration. Tout est pens? pour ?tre rapide et clair.">????? ????? ???????? ?????????? ????? ???? ????? ???????? ???????? ???? ??????? ?????? ??? ???????. ???? ????? ??? ???? ????? ??????.</p>
+          <div class="chips">
+            <span class="chip">AR / FR</span>
+            <span class="chip" data-ar="?????" data-fr="Carte">?????</span>
+            <span class="chip" data-ar="???????" data-fr="Notifications">???????</span>
+            <span class="chip" data-ar="???? ????" data-fr="Suivi en direct">???? ????</span>
+            <span class="chip" data-ar="?????" data-fr="?valuation">?????</span>
+          </div>
+        </div>
+        <div class="mini-stats">
+          <div class="mini-stat"><div class="n">3</div><div class="l" data-ar="?????: ????? / ???? / ?????" data-fr="R?les : citoyen / agent / admin">?????: ????? / ???? / ?????</div></div>
+          <div class="mini-stat"><div class="n">24/7</div><div class="l" data-ar="??????? ???? ?? ?? ???" data-fr="Signalement disponible ? tout moment">??????? ???? ?? ?? ???</div></div>
+          <div class="mini-stat"><div class="n">100%</div><div class="l" data-ar="??? ?????? ????? ???????" data-fr="D?di? ? Casablanca">??? ?????? ????? ???????</div></div>
+          <div class="mini-stat"><div class="n">1 ZIP</div><div class="l" data-ar="????? ????? ?????" data-fr="T?l?chargement direct et simple">????? ????? ?????</div></div>
         </div>
       </div>
     </section>
 
     <section class="section" id="contact">
       <div class="contact">
-        <div class="contact-card">
-          <h3 data-ar="تواصل معنا" data-fr="Contactez-nous">تواصل معنا</h3>
-          <p data-ar="عندك سؤال، اقتراح، ولا بغيتي تبلغ على مشكل فالتطبيق؟ راسلنا مباشرة." data-fr="Une question, une suggestion ou un problème dans l'app ? Contactez-nous directement.">عندك سؤال، اقتراح، ولا بغيتي تبلغ على مشكل فالتطبيق؟ راسلنا مباشرة.</p>
+        <div class="contact-card reveal">
+          <h3 data-ar="????? ????" data-fr="Contactez-nous">????? ????</h3>
+          <p data-ar="???? ????? ??????? ??? ????? ????? ?????? ?????? ??????." data-fr="Une question, une suggestion ou envie de collaborer ? Contactez-nous directement.">???? ????? ??????? ??? ????? ????? ?????? ?????? ??????.</p>
           <div class="contact-links">
             <a class="clink" href="mailto:mohamedelharrims@gmail.com?subject=CASA%2FV%20-%20Contact">
-              <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z" fill="none" opacity="0"/><path d="M4 4h16v16H4z"/><polyline points="22,6 12,13 2,6"/></svg></div>
-              <div><div class="t">mohamedelharrims@gmail.com</div><div class="s" data-ar="البريد الإلكتروني" data-fr="E-mail">البريد الإلكتروني</div></div>
+              <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+              <div><div class="t">mohamedelharrims@gmail.com</div><div class="s" data-ar="?????? ??????????" data-fr="E-mail">?????? ??????????</div></div>
             </a>
             <a class="clink" href="https://github.com/EH-Mohamed" target="_blank" rel="noopener">
               <div class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.08 1.83 1.23 1.83 1.23 1.07 1.83 2.8 1.3 3.49 1 .11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.23-3.22-.12-.3-.53-1.52.12-3.17 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6.01 0c2.29-1.55 3.29-1.23 3.29-1.23.65 1.65.24 2.87.12 3.17.77.84 1.23 1.91 1.23 3.22 0 4.61-2.8 5.62-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.21.7.82.58A12 12 0 0 0 12 .5z"/></svg></div>
@@ -235,19 +351,19 @@
             </a>
           </div>
         </div>
-        <div class="contact-side">
-          <h4 data-ar="طريقة التثبيت" data-fr="Installation">طريقة التثبيت</h4>
-          <div class="step"><div class="num">1</div><p data-ar="حمّل ملف <b>CASAV-debug.zip</b> وفك الضغط باش تلقى APK." data-fr="Téléchargez <b>CASAV-debug.zip</b> puis décompressez-le pour obtenir l'APK.">حمّل ملف <b>CASAV-debug.zip</b> وفك الضغط باش تلقى APK.</p></div>
-          <div class="step"><div class="num">2</div><p data-ar="فتح الملف وفعّل <b>التثبيت من مصادر غير معروفة</b> إذا طلب الهاتف." data-fr="Ouvrez le fichier et autorisez <b>l'installation depuis des sources inconnues</b> si demandé.">فتح الملف وفعّل <b>التثبيت من مصادر غير معروفة</b> إذا طلب الهاتف.</p></div>
-          <div class="step"><div class="num">3</div><p data-ar="سجّل حسابك وبدأ بلّغ على مشاكل مدينتك." data-fr="Créez votre compte et commencez à signaler les problèmes.">سجّل حسابك وبدأ بلّغ على مشاكل مدينتك.</p></div>
-          <div style="margin-top:22px;padding:16px;background:#f6fbf8;border-radius:16px;color:var(--muted);line-height:1.8;font-size:14px" data-ar="<b style='color:var(--green)'>ملاحظة:</b> خاص تفعيل Firebase (Auth + Firestore) باش يسالي تسجيل الدخول 100%." data-fr="<b style='color:var(--green)'>Note :</b> Firebase (Auth + Firestore) doit être activé pour que la connexion fonctionne à 100%."><b style='color:var(--green)'>ملاحظة:</b> خاص تفعيل Firebase (Auth + Firestore) باش يسالي تسجيل الدخول 100%.</div>
+        <div class="contact-side reveal">
+          <h4 data-ar="????? ???????" data-fr="Installation">????? ???????</h4>
+          <div class="step"><div class="num">1</div><p data-ar="???? ??? <b>CASAV-debug.zip</b> ??? ????? ??? ???? APK." data-fr="T?l?chargez <b>CASAV-debug.zip</b> puis d?compressez-le pour obtenir l'APK.">???? ??? <b>CASAV-debug.zip</b> ??? ????? ??? ???? APK.</p></div>
+          <div class="step"><div class="num">2</div><p data-ar="??? ????? ????? <b>??????? ?? ????? ??? ??????</b> ??? ??? ??????." data-fr="Ouvrez le fichier et autorisez <b>l'installation depuis des sources inconnues</b> si demand?.">??? ????? ????? <b>??????? ?? ????? ??? ??????</b> ??? ??? ??????.</p></div>
+          <div class="step"><div class="num">3</div><p data-ar="???? ????? ???? ???? ??? ????? ??????." data-fr="Cr?ez votre compte et commencez ? signaler les probl?mes.">???? ????? ???? ???? ??? ????? ??????.</p></div>
+          <div style="margin-top:22px;padding:16px;background:#f6fbf8;border-radius:16px;color:var(--muted);line-height:1.8;font-size:14px" data-ar="<b style='color:var(--green)'>??????:</b> ??? ????? Firebase (Auth + Firestore) ??? ????? ?????? ???? 100%." data-fr="<b style='color:var(--green)'>Note :</b> Firebase (Auth + Firestore) doit ?tre activ? pour que la connexion fonctionne ? 100%."><b style='color:var(--green)'>??????:</b> ??? ????? Firebase (Auth + Firestore) ??? ????? ?????? ???? 100%.</div>
         </div>
       </div>
     </section>
 
-    <footer>
-      <div>© 2026 CASA/V — <span data-ar="الدار البيضاء" data-fr="Casablanca">الدار البيضاء</span></div>
-      <div data-ar="طوّر بواسطة <b>Mohamed ELharrims</b>" data-fr="Développé par <b>Mohamed ELharrims</b>">طوّر بواسطة <b>Mohamed ELharrims</b></div>
+    <footer class="reveal">
+      <div>? 2026 CASA/V - <span data-ar="????? ???????" data-fr="Casablanca">????? ???????</span></div>
+      <div data-ar="??? ?????? <b>Mohamed ELharrims</b>" data-fr="D?velopp? par <b>Mohamed ELharrims</b>">??? ?????? <b>Mohamed ELharrims</b></div>
     </footer>
   </div>
 
@@ -258,12 +374,19 @@
       document.documentElement.lang = lang;
       document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
       document.getElementById('langBtn').textContent = lang === 'ar' ? 'FR' : 'AR';
-      document.querySelectorAll('[data-ar]').forEach(el => {
+      document.querySelectorAll('[data-' + lang + ']').forEach(el => {
         const v = el.getAttribute('data-' + lang);
-        if(v) el.innerHTML = v;
+        if (v) el.innerHTML = v;
       });
     }
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('show'); io.unobserve(e.target);} });
+    },{threshold:0.12});
+    document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+    window.addEventListener('load', ()=>{
+      document.querySelectorAll('.reveal').forEach((el,i)=>{ if(el.getBoundingClientRect().top < window.innerHeight) setTimeout(()=>el.classList.add('show'), i*80); });
+      setTimeout(()=>{ const h=document.getElementById('heroShow'); if(h) h.classList.add('show'); }, 200);
+    });
   </script>
 </body>
 </html>
-

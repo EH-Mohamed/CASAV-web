@@ -1,0 +1,21 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'>
+<defs>
+  <linearGradient id='g' x1='0' y1='0' x2='1' y2='1'>
+    <stop offset='0%' stop-color='#16c26f'/>
+    <stop offset='100%' stop-color='#0b6b3a'/>
+  </linearGradient>
+  <linearGradient id='g2' x1='0' y1='0' x2='0' y2='1'>
+    <stop offset='0%' stop-color='#ffffff' stop-opacity='.35'/>
+    <stop offset='100%' stop-color='#ffffff' stop-opacity='0'/>
+  </linearGradient>
+</defs>
+<rect width='512' height='512' rx='112' fill='url(#g)'/>
+<rect x='18' y='18' width='476' height='240' rx='96' fill='url(#g2)'/>
+<g transform='translate(256 270)'>
+  <path d='M0-170c-66 0-120 54-120 120 0 90 120 190 120 190s120-100 120-190c0-66-54-120-120-120z' fill='#fff' fill-opacity='.95'/>
+  <circle cx='0' cy='-52' r='58' fill='none' stroke='#0b6b3a' stroke-width='8' opacity='.25'/>
+  <path d='M0-112l10 38 40-10-30 25 11 38-31-24-31 24 11-38-30-25 40 10z' fill='#0b6b3a'/>
+  <path d='M0-78v52M-26-52h52' stroke='#16c26f' stroke-width='7' stroke-linecap='round'/>
+</g>
+<text x='256' y='470' font-family='Arial Black,Arial,sans-serif' font-size='54' font-weight='900' text-anchor='middle' fill='#ffffff'>CASA/V</text>
+</svg>
